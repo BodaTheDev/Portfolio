@@ -23,7 +23,7 @@ const Hero = () => {
             {/* Right-side Vertical Label - Desktop Only */}
             <div className="absolute right-8 top-1/2 -translate-y-1/2 hidden xl:block z-0">
                 <p className="rotate-90 origin-right text-[10px] uppercase tracking-[0.5em] text-text-body/90 whitespace-nowrap border-b border-border-muted pb-2">
-                    Architecting Performance / 2026
+                    Architecting Performance
                 </p>
             </div>
 
