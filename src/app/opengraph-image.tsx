@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const runtime = 'nodejs';
-export const alt = 'Abdelrahman Al-Meshwady // Software Engineer';
+export const alt = 'Abdelrahman Al-Meshwady // Backend Engineer';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -75,7 +75,7 @@ export default async function Image() {
                         textTransform: 'uppercase',
                         opacity: 0.9
                     }}>
-                        Software Engineer
+                        Backend Engineer
                     </div>
                 </div>
             </div>
