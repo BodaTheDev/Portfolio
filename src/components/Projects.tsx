@@ -20,6 +20,7 @@ const projectLogs = [
     {
         category: "MARKETPLACE / SPLIT PAYMENTS",
         title: "THEQA_ENGINE",
+        caseStudy: `${CASE_STUDIES}/theqa`,
         description: "Designed and built the backend of a rental marketplace. Tenants negotiate lease terms through copy-on-write drafts without touching the public listing, and rent is paid through marketplace split payments recorded in an immutable ledger.",
         metrics: [
             { label: "ISOLATION", value: "Copy-on-Write Contracts" },
@@ -70,6 +71,7 @@ ContractSchema.index(
     {
         category: "REAL-TIME / TRANSIT AND PAYMENTS",
         title: "WECARE_CORE",
+        caseStudy: `${CASE_STUDIES}/wecare`,
         description: "Built the backend of a multi-school platform: real-time vehicle tracking over MQTT and WebSockets, NFC canteen wallets with transactional integrity, live onboard video, and strict data isolation between schools. Self-hosted the media engine and broker instead of paying for managed services (projected ~95% lower cost than managed-service pricing).",
         metrics: [
             { label: "COST (PROJECTED)", value: "~95% vs Managed Services" },
@@ -114,6 +116,7 @@ async function onLocationUpdate(tripId: string, lat: number, lng: number) {
     {
         category: "HEALTHCARE / CONCURRENCY-SAFE QUEUE",
         title: "RELIVE_PLATFORM",
+        caseStudy: `${CASE_STUDIES}/relive-for-hospitals`,
         description: "Built the backend of a hospital platform: first-come first-served appointment tickets that cannot double-book, a live clinic queue over WebSockets, recurring doctor schedules across branches, and private delivery of medical documents. Running in production as an MVP.",
         metrics: [
             { label: "INTEGRITY", value: "Serializable Transactions" },
@@ -157,6 +160,7 @@ async function bookTicket(shiftId: string, patientId: string) {
     {
         category: "RIDE-HAILING / EVENT-DRIVEN",
         title: "TRIPSAWA_LOGIC",
+        caseStudy: `${CASE_STUDIES}/tripsawa`,
         description: "Built the backend of a ride-hailing platform as the only backend contributor: five Node.js services, live driver matching over MQTT and a Redis geo index, a bidding flow for negotiated fares, and a prepaid driver credit wallet with verified payment webhooks, connected by RabbitMQ events.",
         metrics: [
             { label: "MESSAGING", value: "RabbitMQ / MQTT" },
