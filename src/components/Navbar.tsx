@@ -22,7 +22,7 @@ const Navbar = () => {
                     <span className="font-bold text-sm md:text-base tracking-tighter text-text-header uppercase leading-none transition-colors group-hover:text-brand-orange">
                         Abdelrahman<br />
                         <span className="text-[9px] md:text-xs opacity-80 font-medium group-hover:opacity-100">
-                            Ahmed Al-Meshwady
+                            Al-Meshwady
                         </span>
                     </span>
                 </div>
@@ -46,7 +46,7 @@ const Navbar = () => {
             {/* STATUS BADGE: Linked to Footer + Adaptive Shorthand */}
             <a
                 href="#contact"
-                aria-label="System Status: Available for Projects. Click to jump to contact section."
+                aria-label="System Status: Open to Roles and Freelance. Click to jump to contact section."
                 className="flex items-center gap-2 md:gap-3 border border-border-muted md:border-none px-2 py-1.5 md:p-0 bg-surface md:bg-transparent select-none group/status hover:opacity-80 transition-opacity flex-shrink-0"
             >
                 <div className="relative flex h-1.5 w-1.5 md:h-2 md:w-2">
@@ -60,11 +60,11 @@ const Navbar = () => {
 
                 {/* 
                    SHORTHAND LOGIC: 
-                   1. Default: "AVAILABLE"
-                   2. XL Breakpoint (1280px+): Restore "for Projects"
+                   1. Default: "OPEN TO"
+                   2. LG Breakpoint (1024px+): Restore "Roles & Freelance"
                 */}
                 <span className="text-[9px] md:text-[10px] uppercase tracking-[0.1em] md:tracking-[0.2em] font-bold text-text-header group-hover/status:text-brand-orange transition-colors whitespace-nowrap">
-                    Available <span className="hidden lg:inline">for Projects</span>
+                    Open to <span className="hidden lg:inline">Roles & Freelance</span>
                 </span>
             </a>
         </nav>
