@@ -62,7 +62,7 @@ const Footer = () => {
                                 <ProfitText text="PROFITABLE" />.
                             </h3>
                             <p className="text-neutral-500 text-xs md:text-sm max-w-sm leading-relaxed">
-                                Whether you need a Technical Lead to manage the vision or a Senior Engineer to build the engine, I am ready to deliver.
+                                Whether you need someone to own a backend or to lead technical delivery, I am ready to help.
                             </p>
                         </div>
                     </div>
