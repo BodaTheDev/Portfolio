@@ -19,43 +19,43 @@ const ResumeView = dynamic(() => import('./ResumeView').then(mod => mod.ResumeVi
 const coreSteps = [
     {
         num: "01",
-        title: "TECHNICAL LEADERSHIP",
+        title: "TECHNICAL DELIVERY",
         sub: "Bridging Vision & Execution",
-        copy: "I act as the technical anchor between stakeholders and engineering squads. I translate complex, vague business requirements into concrete architectural blueprints and technical roadmaps ensuring system delivery is reliable, on-schedule, and fully aligned with your business goals."
+        copy: "Earlier in my career I worked as a technical project manager between stakeholders and engineering teams. I translate business requirements into architectural plans and technical roadmaps, and I keep delivery aligned with your goals."
     },
     {
         num: "02",
         title: "SYSTEM ARCHITECTURE",
-        sub: "High-Performance Core Engines",
-        copy: "I design and build the underlying engines that power your application. Specializing in modular NestJS and Express ecosystems, I architect secure, event-driven backends capable of handling high concurrency, massive data payloads, and complex transactional logic."
+        sub: "Backend Core Engines",
+        copy: "I design and build the backend engines that power your application. Specializing in modular NestJS and Express ecosystems, I build secure, event-driven backends for high concurrency and complex transactional logic."
     },
     {
         num: "03",
-        title: "STRATEGIC OPTIMIZATION",
-        sub: "Performance & Efficiency Audits",
-        copy: "I specialize in auditing legacy infrastructures to eliminate performance bottlenecks, patch security vulnerabilities, and optimize query pathways. I replace fragile third-party dependencies with highly efficient, self-hosted alternatives to maximize performance and scale."
+        title: "PERFORMANCE AND SECURITY AUDITS",
+        sub: "Performance & Efficiency",
+        copy: "I specialize in auditing legacy infrastructures to eliminate performance bottlenecks, patch security vulnerabilities, and optimize query pathways. I replace fragile third-party dependencies with self-hosted alternatives."
     }
 ];
 
 const pillars = [
     {
         title: "FINANCIAL PRECISION",
-        description: "Architecting bulletproof transactional and ledger-based systems. I implement strict ACID transactions, double-entry bookkeeping logic, and database-level locks to ensure zero data loss and prevent race conditions.",
+        description: "Transactional systems built on ACID transactions and database-level locks, to prevent race conditions and keep balances consistent.",
         icon: Shield
     },
     {
         title: "HIGH-FREQUENCY SCALE",
-        description: "Designing systems that thrive under heavy load. Utilizing Redis, MQTT brokers, and asynchronous event-driven architectures, I build low-latency pipelines capable of managing thousands of simultaneous tracking devices.",
+        description: "Built for real-time tracking at scale using Redis, MQTT brokers, and asynchronous event-driven architectures.",
         icon: Zap
     },
     {
         title: "DEFENSE IN DEPTH",
-        description: "Security is integrated at the foundation, never patched on top. From secure JWT-based role isolation (RBAC) and strict input schema validation to zero-trust secrets management, every layer is strictly hardened.",
+        description: "Security applied at each layer: JWT-based role isolation (RBAC), input schema validation, and secrets management.",
         icon: Target
     },
     {
         title: "SOVEREIGN INFRASTRUCTURE",
-        description: "Drastically reducing reliance on expensive third-party platforms. I engineer containerized, self-hosted environments with Docker and Nginx slashing cloud infrastructure costs by up to 95% while keeping control.",
+        description: "Drastically reducing reliance on expensive third-party platforms. I build containerized, self-hosted environments with Docker and Nginx instead of relying on expensive third-party platforms, keeping control of the infrastructure.",
         icon: Cpu
     }
 ];
@@ -128,7 +128,7 @@ const Capabilities = () => {
                     <div className="p-8 bg-surface border border-border-muted relative hidden md:block">
                         <div className="absolute top-0 right-0 p-2 font-mono text-[10px] text-border-muted">STRICT_AUTH_v2</div>
                         <p className="text-text-body leading-relaxed italic text-sm">
-                            "I don't just write code; I architect systems that survive the pressures of real-world scale and financial complexity."
+                            "I don't just write code; I design backend systems for real-world load and financial complexity."
                         </p>
                     </div>
                 </div>

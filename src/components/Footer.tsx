@@ -62,7 +62,7 @@ const Footer = () => {
                                 <ProfitText text="PROFITABLE" />.
                             </h3>
                             <p className="text-neutral-500 text-xs md:text-sm max-w-sm leading-relaxed">
-                                Whether you need a Technical Lead to manage the vision or a Senior Engineer to build the engine, I am ready to deliver.
+                                Whether you need someone to own a backend or to lead technical delivery, I am ready to help.
                             </p>
                         </div>
                     </div>
@@ -128,7 +128,7 @@ const Footer = () => {
                 {/* COMPRESSED: Tightened bottom area */}
                 <div className="pt-6 md:pt-8 border-t border-neutral-900 flex flex-col md:flex-row justify-between items-center md:items-end gap-4">
                     <p className="text-[8px] md:text-[10px] text-neutral-600 uppercase tracking-widest font-mono">
-                        © 2026 Abdelrahman Al-Meshwady. All Rights Reserved.
+                        © {new Date().getFullYear()} Abdelrahman Al-Meshwady. All Rights Reserved.
                     </p>
                     <div className="text-center md:text-right space-y-1">
                         <p className="text-[8px] md:text-[10px] text-neutral-600 uppercase tracking-widest">

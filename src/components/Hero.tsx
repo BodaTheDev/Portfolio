@@ -23,7 +23,7 @@ const Hero = () => {
             {/* Right-side Vertical Label - Desktop Only */}
             <div className="absolute right-8 top-1/2 -translate-y-1/2 hidden xl:block z-0">
                 <p className="rotate-90 origin-right text-[10px] uppercase tracking-[0.5em] text-text-body/90 whitespace-nowrap border-b border-border-muted pb-2">
-                    Architecting Performance / 2026
+                    Architecting Performance
                 </p>
             </div>
 
@@ -40,7 +40,7 @@ const Hero = () => {
                         <div className="flex items-center gap-3 mb-6 md:mb-8">
                             <div className="w-2 h-2 bg-brand-orange rounded-full" />
                             <p className="text-[10px] md:text-[11px] uppercase tracking-[0.2em] text-text-body font-bold">
-                                SOFTWARE ENGINEER & TECHNICAL PROJECT MANAGER <br />
+                                BACKEND ENGINEER <br />
                                 <span className="text-brand-orange/60">Based in Egypt / Remote</span>
                             </p>
                         </div>
@@ -53,8 +53,8 @@ const Hero = () => {
                         </h1>
 
                         <p className="text-text-body text-sm md:text-base max-w-lg leading-relaxed mb-8 md:mb-12 font-medium opacity-70">
-                            I am Abdelrahman, a Software Engineer and Systems Architect. <br />
-                            I specialize in transitioning MVPs to high-concurrency enterprise architectures, designing robust, type-safe engines, and orchestrating cross-functional teams to deliver stable, high-performance infrastructure.
+                            I am Abdelrahman, a backend engineer specializing in systems and infrastructure. <br />
+                            I take MVPs to production-grade backends, design type-safe engines, and have led engineering delivery as a technical project manager.
                         </p>
 
                         {/* CTA Group - Forced to the top of the stack */}

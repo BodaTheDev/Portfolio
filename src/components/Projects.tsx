@@ -14,157 +14,184 @@ const ProjectSpecs = dynamic(() => import('./ProjectSpecs').then(mod => mod.Proj
     loading: () => <div className="h-screen bg-black animate-pulse" />
 });
 
+const CASE_STUDIES = "https://github.com/BodaTheDev/case-studies/tree/main";
+
 const projectLogs = [
     {
-        category: "FINTECH / AUTOMATED TRANSACTION",
+        category: "MARKETPLACE / SPLIT PAYMENTS",
         title: "THEQA_ENGINE",
-        description: "Architected a split-market transactional logic system integrated with Tap Payments. Deployed state machines and atomic database locks.",
+        caseStudy: `${CASE_STUDIES}/theqa`,
+        description: "Designed and built the backend of a rental marketplace. Tenants negotiate lease terms through copy-on-write drafts without touching the public listing, and rent is paid through marketplace split payments recorded in an immutable ledger.",
         metrics: [
-            { label: "INTEGRITY", value: "Atomic Locks" },
-            { label: "CONCURRENCY", value: "Zero Double-Book" },
-            { label: "STACK", value: "Node.js / BullMQ" }
+            { label: "ISOLATION", value: "Copy-on-Write Contracts" },
+            { label: "PAYMENTS", value: "Split Payments + Ledger" },
+            { label: "STACK", value: "Node.js / Express / MongoDB / Redis" }
         ],
         diagram: `graph TD
-    A[Client Request] --> B{Distributed Lock}
-    B -- Granted --> C[SQL Transaction Begin]
-    C --> D[Check State: Available]
-    D -- Valid --> E[Update State: Reserved]
-    E --> F[SQL Commit]
-    F --> G[Release Lock]
-    B -- Denied --> H[409 Conflict]`,
-        specs: `> **[NDA CLASSIFICATION]**: The original source code for this automated leasing engine is proprietary. The following is a functional architectural sandbox demonstrating the concurrency patterns and atomic locking mechanisms deployed.
+    A[Tenant starts negotiation] --> B[Copy default terms to draft]
+    B --> C{Turn-based state machine}
+    C -- counter / accept / reject --> C
+    C -- accepted --> D[Split charge]
+    D --> E[Ledger: initiated]
+    E --> F[Provider webhook]
+    F --> G[Verify charge with provider]
+    G --> H[Ledger dedupe]
+    H --> I[Activate contract, mark rented]`,
+        specs: `> **Employer project.** Source code and real data are private. This page summarizes the design decisions. The full write-up is in the case study.
+
+**Role:** Sole backend engineer. Code is private, case study available. [Read case study](${CASE_STUDIES}/theqa)
 
 #### Engineering Trade-Offs
 | Engineering Vector | Option Selected | Alternative Rejected | Core Trade-Off Rationale |
 | :--- | :--- | :--- | :--- |
-| **Concurrency Control** | Redis Redlock | DB Row Locking | Bypasses database overhead for high-frequency "Availability" checks. |
-| **State Management** | Finite State Machine | Boolean Flags | Prevents illegal transitions at the logic layer. |
-| **Data Consistency** | Pessimistic Locking | Optimistic Locking | Eliminates retry-loops in high-contention environments. |
+| **Contract Terms** | Copy-on-write draft per tenant | Editing the property record | One tenant's offer never changes what other visitors see. |
+| **Payments** | Marketplace split payments | Internal wallet | No custody of customer funds, automatic payouts. |
+| **Webhook Handling** | Verify the charge with the provider and dedupe in the ledger | Trusting the webhook alone | Spoofed or repeated notifications cannot activate a lease. |
 
-#### Generic Implementation: Atomic Lock Pattern
+#### Generic Illustration: Negotiation Drafts
 \`\`\`typescript
-async function reserveResource(resourceId: string, userId: string) {
-  const lock = await redis.set(\`lock:\${resourceId}\`, userId, 'NX', 'PX', 5000);
-  if (!lock) throw new Error('RESOURCE_CONTENTION');
-  
-  return await db.transaction(async (tx) => {
-    const status = await tx.query('SELECT status FROM resources WHERE id = $1 FOR UPDATE', [resourceId]);
-    if (status !== 'AVAILABLE') throw new Error('INVALID_STATE');
-    await tx.execute('UPDATE resources SET status = $1, owner = $2', ['RESERVED', userId]);
+// Copies the property's default terms into a new DRAFT contract.
+// A partial unique index allows one open negotiation per tenant per property.
+async function startNegotiation(propertyId: string, tenantId: string) {
+  const property = await Property.findById(propertyId);
+  return Contract.create({
+    property: propertyId,
+    tenant: tenantId,
+    status: 'DRAFT',
+    terms: { ...property.defaultTerms },
   });
 }
+
+ContractSchema.index(
+  { property: 1, tenant: 1 },
+  { unique: true, partialFilterExpression: { status: 'DRAFT' } }
+);
 \`\`\``
     },
     {
-        category: "IOT / HIGH-CONCURRENCY",
+        category: "REAL-TIME / TRANSIT AND PAYMENTS",
         title: "WECARE_CORE",
-        description: "Migrated Python core to Node.js to support 1,000+ concurrent WebSocket connections. Implemented real-time geospatial tracking with Redis and slashed monthly cloud costs by 95%.",
+        caseStudy: `${CASE_STUDIES}/wecare`,
+        description: "Built the backend of a multi-school platform: real-time vehicle tracking over MQTT and WebSockets, NFC canteen wallets with transactional integrity, live onboard video, and strict data isolation between schools. Self-hosted the media engine and broker instead of paying for managed services (projected ~95% lower cost than managed-service pricing).",
         metrics: [
-            { label: "COST REDUCTION", value: "95% Reduction" },
-            { label: "LATENCY", value: "Sub-150ms" },
-            { label: "PROTOCOL", value: "Redis / MQTT" }
+            { label: "COST (PROJECTED)", value: "~95% vs Managed Services" },
+            { label: "PROTOCOL", value: "MQTT / WebSockets" },
+            { label: "STACK", value: "NestJS / MongoDB / Redis" }
         ],
         diagram: `graph TD
-    A[IOT Tracker] --> B[MQTT Broker]
-    B --> C[Ingestion Worker]
-    C --> D[(Redis Geo Index)]
-    D --> E[Geofence Service]
-    E -- Geofence Exit --> F[WebSocket Push]
-    F --> G[Mobile App Notification]`,
-        specs: `> **[NDA CLASSIFICATION]**: The production real-time safety infrastructure is strictly protected. This specification outlines the geospatial scaling patterns used to reduce operational overhead.
+    A[Vehicle app] --> B[MQTT broker]
+    B --> C[API]
+    C --> D[(Redis geo index of student homes)]
+    D --> E[Approaching alert, once per family]
+    E --> F[Push to parent]
+    C --> G[School WebSocket room]`,
+        specs: `> **Employer project.** Source code and real data are private. The full write-up is in the case study.
+
+**Role:** Sole backend engineer. Code is private, case study available. [Read case study](${CASE_STUDIES}/wecare)
 
 #### Engineering Trade-Offs
 | Engineering Vector | Option Selected | Alternative Rejected | Core Trade-Off Rationale |
 | :--- | :--- | :--- | :--- |
-| **Data Transport** | MQTT over TCP | REST Polling | Slashes payload overhead and battery consumption. |
-| **Geo-Querying** | Redis GEORADIUS | PostGIS ST_DWithin | Sub-millisecond lookup latency; essential for real-time proximity alerts. |
-| **Infrastructure** | Self-Hosted OME | AWS Kinesis | 95% reduction in recurring bandwidth costs. |
+| **Proximity Alerts** | In-memory geo index loaded at trip start | Querying the database on every location update | Keeps the database out of the hot path. |
+| **Infrastructure** | Self-hosted media engine and MQTT broker | Agora / VideoSDK / AWS Broadcast | Projected ~95% lower cost. This is an estimate from vendor pricing, not billed amounts. |
+| **Ghost Trips** | Server-side sweeper | Mobile last-will messages | No dependence on app behavior. |
 
-#### Generic Implementation: Geospatial Update
+#### Generic Illustration: Location Update
 \`\`\`typescript
-async function updateCourierLocation(courierId: string, lat: number, lng: number) {
-  await redis.geoadd('ACTIVE_COURIERS', lng, lat, courierId);
-  const isInside = await geofenceService.checkBoundary(courierId, [lat, lng]);
-  if (!isInside) await queue.add('SEND_ALERT', { courierId, event: 'EXIT' });
+// Accepts updates only for active trips, broadcasts to the school room,
+// and searches the geo index with GEOSEARCH.
+async function onLocationUpdate(tripId: string, lat: number, lng: number) {
+  const trip = await getActiveTrip(tripId);
+  if (!trip) return;
+  io.to(\`school:\${trip.schoolId}\`).emit('location', { tripId, lat, lng });
+  const nearby = await redis.geosearch(
+    \`trip:\${tripId}:homes\`,
+    'FROMLONLAT', lng, lat,
+    'BYRADIUS', 500, 'm'
+  );
+  await notifyApproachingFamilies(trip, nearby);
 }
 \`\`\``
     },
     {
-        category: "TELEHEALTH / SECURE RTC",
+        category: "HEALTHCARE / CONCURRENCY-SAFE QUEUE",
         title: "RELIVE_PLATFORM",
-        description: "Engineered a modular telehealth backend featuring encrypted Agora RTC pipelines, role-based JWT isolation, and custom background service logic for scheduling.",
+        caseStudy: `${CASE_STUDIES}/relive-for-hospitals`,
+        description: "Built the backend of a hospital platform: first-come first-served appointment tickets that cannot double-book, a live clinic queue over WebSockets, recurring doctor schedules across branches, and private delivery of medical documents. Running in production as an MVP.",
         metrics: [
-            { label: "SECURITY", value: "JWT RBAC" },
-            { label: "RTC ENGINE", value: "Agora Tokens" },
-            { label: "QUEUE LOGIC", value: "Express / Redis" }
+            { label: "INTEGRITY", value: "Serializable Transactions" },
+            { label: "REAL-TIME", value: "WebSocket Queue" },
+            { label: "STACK", value: "NestJS / PostgreSQL / Prisma / Redis" }
         ],
         diagram: `graph TD
-    A[Schedule Trigger] --> B[BullMQ Delayed Job]
-    B -- T-5 Minutes --> C[Token Generator]
-    C --> D[Secure Vault Fetch]
-    D --> E[Agora RTC Auth]
-    E --> F[Push Notification]
-    F --> G[Provider/Patient Sync]`,
-        specs: `> **[NDA CLASSIFICATION]**: Telehealth protocols are sensitive. This specifications detail the asynchronous scheduling logic and secure RTC token pipeline.
+    A[Patient books] --> B[Role and ownership checks]
+    B --> C[Serializable transaction]
+    C --> D[Shift active, no existing booking, next ticket number, save]
+    D --> E{Unique index}
+    E -- loser --> F[Rejected as conflict]
+    E -- winner --> G[Queue number broadcast over WebSocket]`,
+        specs: `> **Employer project.** Source code and real data are private. The full write-up is in the case study.
+
+**Role:** Sole backend engineer. Code is private, case study available. [Read case study](${CASE_STUDIES}/relive-for-hospitals)
 
 #### Engineering Trade-Offs
 | Engineering Vector | Option Selected | Alternative Rejected | Core Trade-Off Rationale |
 | :--- | :--- | :--- | :--- |
-| **Job Scheduling** | BullMQ (Redis) | Node-Cron | Provides persistence, retries, and horizontal scalability. |
-| **Auth Architecture** | Dynamic RTC Tokens | Static Channel IDs | Prevents unauthorized session access; tokens expire immediately. |
-| **Event Handling** | Event-Driven Pub/Sub | Monolithic Logic | Decouples notification services from core engine. |
+| **Ticket Numbering** | One serializable transaction plus a compound unique index | Read the max number, then insert | No duplicate queue numbers under concurrent bookings. |
+| **Medical Files** | Streamed through the backend | Direct storage links | Storage stays closed and every download is ownership-checked. |
+| **Doctor Shifts** | Recurring shifts expanded into individual shifts | Recurrence rules at read time | Each shift can be booked or cancelled on its own. |
 
-#### Generic Implementation: JIT Queue Worker
+#### Generic Illustration: Ticket Booking
 \`\`\`typescript
-const sessionWorker = new Worker('session-cleanup', async (job) => {
-  const { sessionId } = job.data;
-  const active = await checkProviderHeartbeat(sessionId);
-  if (!active) {
-    await db.sessions.update({ where: { id: sessionId }, data: { status: 'EXPIRED' } });
-    await agora.revokeToken(sessionId);
-  }
-}, { connection: redisConfig });
+// Runs inside a Prisma transaction with Serializable isolation.
+async function bookTicket(shiftId: string, patientId: string) {
+  return prisma.$transaction(async (tx) => {
+    const shift = await tx.shift.findFirstOrThrow({ where: { id: shiftId, active: true } });
+    const existing = await tx.ticket.findFirst({ where: { shiftId, patientId } });
+    if (existing) throw new ConflictException('ALREADY_BOOKED');
+    const last = await tx.ticket.aggregate({ where: { shiftId }, _max: { number: true } });
+    return tx.ticket.create({
+      data: { shiftId, patientId, number: (last._max.number ?? 0) + 1 },
+    });
+  }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+}
 \`\`\``
     },
     {
-        category: "LOGISTICS / DISTRIBUTED",
+        category: "RIDE-HAILING / EVENT-DRIVEN",
         title: "TRIPSAWA_LOGIC",
-        description: "Designed a decoupled microservices architecture utilizing RabbitMQ and real-time MQTT geospatial matching. Developed a strict double-entry wallet system using MongoDB ACID Transactions.",
+        caseStudy: `${CASE_STUDIES}/tripsawa`,
+        description: "Built the backend of a ride-hailing platform as the only backend contributor: five Node.js services, live driver matching over MQTT and a Redis geo index, a bidding flow for negotiated fares, and a prepaid driver credit wallet with verified payment webhooks, connected by RabbitMQ events.",
         metrics: [
-            { label: "DATA INTEGRITY", value: "ACID Guaranteed" },
             { label: "MESSAGING", value: "RabbitMQ / MQTT" },
-            { label: "PERSISTENCE", value: "MongoDB / Redis" }
+            { label: "MATCHING", value: "Redis Geo Index" },
+            { label: "STACK", value: "Node.js / Express / MongoDB" }
         ],
         diagram: `graph TD
-    A[Reward Trigger] --> B[Producer: RabbitMQ]
-    B --> C[Consumer: Wallet Service]
-    C --> D[ACID Tx Start]
-    D --> E[Debit Source / Credit Target]
-    E --> F[Log Immutable Audit]
-    F --> G[ACID Tx Commit]
-    G --> H[Ack Message]`,
-        specs: `> **[NDA CLASSIFICATION]**: Financial wallet logic is under strict NDA. Below is the architectural reconstruction of the distributed ledger and transaction safety mechanisms.
+    A[Apps] --> B[HTTPS: Auth / User / Ride]
+    A --> C[MQTT: Location]
+    C --> D[(Redis geo index)]
+    D --> E[Matching worker]
+    E --> F[Nearby drivers]
+    B --> G[RabbitMQ events between services]`,
+        specs: `> **Employer project.** Source code and real data are private. The full write-up is in the case study.
+
+**Role:** Sole backend engineer. Code is private, case study available. [Read case study](${CASE_STUDIES}/tripsawa)
 
 #### Engineering Trade-Offs
 | Engineering Vector | Option Selected | Alternative Rejected | Core Trade-Off Rationale |
 | :--- | :--- | :--- | :--- |
-| **Consistency** | Double-Entry Ledger | Single-Value Balance | Guarantees auditability; balance is a derivation of transactions. |
-| **Reliability** | RabbitMQ (Manual Ack) | In-memory Events | Ensures no financial event is lost during service crashes. |
-| **Database** | MongoDB (ACID) | SQL / Postgres | Allows for high-velocity horizontal scaling with transaction safety. |
+| **Driver Locations** | Redis geo index fed over MQTT | Writing every update to MongoDB | The database is not the bottleneck. |
+| **Bidding** | Partial unique index on pending offers | A normal unique index | Drivers cannot flood a request, but can bid again after an offer expires or is rejected. |
+| **Payments** | Signature-verified webhooks plus transactions | Trusting the webhook | A repeated webhook does nothing. |
 
-#### Generic Implementation: ACID Ledger Block
+#### Generic Illustration: One Pending Offer Per Driver
 \`\`\`typescript
-async function transferPoints(from: string, to: string, amount: number) {
-  const session = await db.startSession();
-  try {
-    await session.withTransaction(async () => {
-      await ledger.create([{ account: from, delta: -amount, type: 'DEBIT' }], { session });
-      await ledger.create([{ account: to, delta: amount, type: 'CREDIT' }], { session });
-    });
-  } finally {
-    await session.endSession();
-  }
-}
+// A Mongoose partial unique index that applies only to offers with status PENDING.
+OfferSchema.index(
+  { ride: 1, driver: 1 },
+  { unique: true, partialFilterExpression: { status: 'PENDING' } }
+);
 \`\`\``
     }
 ];
@@ -196,7 +223,7 @@ const Projects = () => {
                             </p>
                         </div>
                         <p className="text-text-body text-sm font-medium leading-relaxed max-w-sm">
-                            Each entry represents a validated architectural solution engineered for high-concurrency systems, robust data integrity, and highest efficiency.
+                            Backend systems I built as a backend engineer, with the design decisions and trade-offs behind each one.
                         </p>
                     </div>
                 </div>

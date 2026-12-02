@@ -12,10 +12,11 @@ interface LabCardProps {
     title: string;
     description: string;
     metrics: ProjectMetric[];
+    caseStudy?: string;
     onClick?: () => void; // Added for drawer trigger
 }
 
-export const ProjectLabCard = ({ category, title, description, metrics, onClick }: LabCardProps) => {
+export const ProjectLabCard = ({ category, title, description, metrics, caseStudy, onClick }: LabCardProps) => {
     return (
         <div
             onClick={onClick}
@@ -37,6 +38,20 @@ export const ProjectLabCard = ({ category, title, description, metrics, onClick 
                 <p className="text-xs text-text-body leading-relaxed font-medium line-clamp-3">
                     {description}
                 </p>
+                {caseStudy && (
+                    <p className="text-xs text-text-body leading-relaxed font-medium mt-3">
+                        Role: Sole backend engineer. Code is private, case study available.{' '}
+                        <a
+                            href={caseStudy}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-brand-orange hover:underline"
+                        >
+                            Read case study
+                        </a>
+                    </p>
+                )}
             </div>
 
             {/* Card Footer: Data Grid */}

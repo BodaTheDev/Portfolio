@@ -52,7 +52,7 @@ const ContactForm = () => {
                             <ProfitText text="PROFITABLE" />.
                         </h3>
                         <p className="text-text-body text-lg max-w-md leading-relaxed mb-12">
-                            Whether you need a Technical Lead to manage the vision or a Senior Engineer to build the engine, I am ready to deliver enterprise-grade performance.
+                            Whether you need someone to own a backend or to lead technical delivery, I am ready to help.
                         </p>
 
                         <div className="flex gap-6">
@@ -117,7 +117,7 @@ const ContactForm = () => {
 
                 <div className="mt-24 pt-8 border-t border-border-muted flex flex-col md:flex-row justify-between items-center gap-4">
                     <p className="text-[9px] font-mono text-text-body uppercase tracking-[0.2em]">
-                        © 2024 ARCHITECT.BODA — SYSTEM_VERSION_1.0.4
+                        © {new Date().getFullYear()} BODA — SYSTEM_VERSION_1.0.4
                     </p>
                     <div className="flex gap-4">
                         <span className="text-[9px] font-mono text-text-body uppercase tracking-[0.2em]">Latency: 14ms</span>

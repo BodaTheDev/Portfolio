@@ -5,10 +5,10 @@ export default function SchemaData() {
             {
                 "@type": "Person",
                 "@id": "https://almeshwady.vercel.app/#person",
-                "name": "Abdelrahman Ahmed Al-Meshwady",
+                "name": "Abdelrahman Al-Meshwady",
                 "alternateName": "Abdelrahman Al-Meshwady",
-                "jobTitle": "Backend Engineer & Technical Project Manager",
-                "description": "Specialist in high-concurrency Node.js engines, financial ledger integrity, and scalable distributed systems infrastructure.",
+                "jobTitle": "Backend Engineer",
+                "description": "Backend engineer working with Node.js and NestJS: payments and ledgers, real-time systems, and self-hosted infrastructure.",
                 "url": "https://almeshwady.vercel.app/",
                 "sameAs": [
                     "https://www.linkedin.com/in/abdelrahman-al-meshwady/",
@@ -23,25 +23,20 @@ export default function SchemaData() {
                     {
                         "@type": "Occupation",
                         "name": "Backend Engineer",
-                        "description": "Architecting secure, event-driven infrastructures and high-concurrency engines."
-                    },
-                    {
-                        "@type": "Occupation",
-                        "name": "Technical Project Manager",
-                        "description": "Leading cross-functional engineering teams and bridging business-technical gaps."
+                        "description": "Building secure, event-driven backends with NestJS and Node.js."
                     }
                 ],
                 "knowsAbout": [
                     "Node.js", "NestJS", "System Architecture", "PostgreSQL",
-                    "Redis", "RabbitMQ", "Technical Project Management",
+                    "Redis", "RabbitMQ",
                     "WebRTC", "Scalable Infrastructure", "Docker", "ACID Transactions"
                 ]
             },
             {
                 "@type": "ProfessionalService",
                 "@id": "https://almeshwady.vercel.app/#service",
-                "name": "Abdelrahman Al-Meshwady Architecture Lab",
-                "description": "Senior-level technical leadership and system design services.",
+                "name": "Abdelrahman Al-Meshwady",
+                "description": "Backend engineering and infrastructure services.",
                 "areaServed": {
                     "@type": "Country",
                     "name": "Worldwide"
