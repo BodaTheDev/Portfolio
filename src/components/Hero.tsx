@@ -53,7 +53,7 @@ const Hero = () => {
                         </h1>
 
                         <p className="text-text-body text-sm md:text-base max-w-lg leading-relaxed mb-8 md:mb-12 font-medium opacity-70">
-                            I am Abdelrahman, a Software Engineer specializing in backend systems and infrastructure. <br />
+                            I am Abdelrahman, a backend engineer specializing in systems and infrastructure. <br />
                             I take MVPs to production-grade backends, design type-safe engines, and have led engineering delivery as a technical project manager.
                         </p>
 
