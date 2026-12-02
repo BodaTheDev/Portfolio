@@ -40,7 +40,7 @@ const coreSteps = [
 const pillars = [
     {
         title: "FINANCIAL PRECISION",
-        description: "Transactional and ledger-based systems built on strict ACID transactions and double-entry bookkeeping, using database-level locks to prevent race conditions and keep balances consistent.",
+        description: "Transactional systems built on ACID transactions and database-level locks, to prevent race conditions and keep balances consistent.",
         icon: Shield
     },
     {
