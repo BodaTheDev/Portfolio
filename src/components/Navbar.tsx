@@ -13,7 +13,7 @@ const Navbar = () => {
                 <div className="relative w-8 h-8 md:w-10 md:h-10 flex-shrink-0">
                     <img
                         src="/logo.svg"
-                        alt="Boda Architect Logo"
+                        alt="Boda Logo"
                         className="w-full h-full object-contain transition-all duration-500 group-hover:drop-shadow-[0_0_10px_#E95420]"
                     />
                 </div>
